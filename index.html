@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chicken Road Arena</title>
+  <meta name="description" content="Chicken Road Arena ist eine moderne Gaming-Seite mit Reaktionsspiel-Feeling, kurzen Runden und klarer mobiler Ansicht." />
+  <style>
+    :root {
+      --bg: #0c1020;
+      --card: #161c32;
+      --text: #f7f7fb;
+      --muted: #b7bdd4;
+      --accent: #ffcc33;
+      --accent2: #ff6b35;
+      --green: #38d39f;
+      --line: rgba(255,255,255,.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255, 204, 51, .25), transparent 35%),
+        radial-gradient(circle at top right, rgba(56, 211, 159, .16), transparent 35%),
+        linear-gradient(180deg, #0c1020 0%, #11172b 48%, #090c18 100%);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      background: rgba(12,16,32,.7);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: .3px;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #151515;
+      font-size: 22px;
+      box-shadow: 0 10px 35px rgba(255,107,53,.25);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hero {
+      padding: 76px 0 54px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.06fr .94fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255,255,255,.05);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: .96;
+      margin: 0 0 18px;
+      letter-spacing: -2.5px;
+    }
+
+    .lead {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.65;
+      margin: 0 0 26px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      border: 0;
+      cursor: pointer;
+      border-radius: 18px;
+      padding: 16px 22px;
+      font-weight: 800;
+      font-size: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #181818;
+      box-shadow: 0 18px 38px rgba(255,107,53,.25);
+    }
+
+    .btn.secondary {
+      background: rgba(255,255,255,.07);
+      color: var(--text);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    .game-card {
+      position: relative;
+      min-height: 430px;
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.04)),
+        #11172b;
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(0,0,0,.35);
+    }
+
+    .road {
+      position: absolute;
+      inset: auto -20px 0;
+      height: 210px;
+      background: #242a36;
+      transform: skewY(-8deg);
+      border-top: 8px solid rgba(255,255,255,.09);
+    }
+
+    .road::before {
+      content: "";
+      position: absolute;
+      top: 85px;
+      left: 0;
+      width: 100%;
+      height: 10px;
+      background: repeating-linear-gradient(90deg, #fff 0 55px, transparent 55px 105px);
+      opacity: .7;
+    }
+
+    .chicken {
+      position: absolute;
+      left: 50%;
+      top: 35%;
+      width: 150px;
+      height: 150px;
+      transform: translate(-50%, -50%);
+      border-radius: 42% 42% 45% 45%;
+      background: linear-gradient(180deg, #fff7df, #ffd885);
+      box-shadow: 0 20px 60px rgba(255,204,51,.18);
+    }
+
+    .chicken::before {
+      content: "";
+      position: absolute;
+      width: 36px;
+      height: 28px;
+      right: -20px;
+      top: 58px;
+      background: var(--accent2);
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+
+    .eye {
+      position: absolute;
+      top: 45px;
+      right: 35px;
+      width: 13px;
+      height: 13px;
+      background: #111;
+      border-radius: 50%;
+    }
+
+    .comb {
+      position: absolute;
+      top: -24px;
+      left: 48px;
+      display: flex;
+      gap: 3px;
+    }
+
+    .comb span {
+      display: block;
+      width: 20px;
+      height: 32px;
+      background: #ff3b4f;
+      border-radius: 999px 999px 10px 10px;
+    }
+
+    .stats {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat {
+      padding: 13px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid var(--line);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 20px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    section {
+      padding: 34px 0;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 44px);
+      margin: 0 0 12px;
+      letter-spacing: -1px;
+    }
+
+    .section-text {
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 760px;
+      margin: 0 0 24px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      padding: 24px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--line);
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,204,51,.16);
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 30px;
+      background:
+        linear-gradient(135deg, rgba(255,204,51,.12), transparent),
+        rgba(255,255,255,.05);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .steps {
+      display: grid;
+      gap: 12px;
+    }
+
+    .step {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(0,0,0,.18);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 34px 0 42px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      margin-top: 40px;
+      font-size: 14px;
+    }
+
+
+    .entry-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      background:
+        radial-gradient(circle at top left, rgba(255, 204, 51, .32), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(255, 107, 53, .26), transparent 36%),
+        rgba(9, 12, 24, .94);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+    }
+
+    .entry-card {
+      width: min(460px, 100%);
+      border-radius: 34px;
+      padding: 30px 24px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.16);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.06)),
+        #12182d;
+      box-shadow: 0 28px 90px rgba(0,0,0,.48);
+    }
+
+    .entry-badge {
+      width: 96px;
+      height: 96px;
+      border-radius: 28px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      font-size: 42px;
+      font-weight: 900;
+      color: #171717;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+    }
+
+    .entry-card h2 {
+      margin: 0 0 10px;
+      font-size: 32px;
+      letter-spacing: -.8px;
+    }
+
+    .entry-card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .entry-button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      min-height: 58px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #171717;
+      font-weight: 900;
+      box-shadow: 0 18px 38px rgba(255,107,53,.25);
+    }
+
+    .entry-small {
+      display: block;
+      margin-top: 14px;
+      color: rgba(255,255,255,.62);
+      font-size: 13px;
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 46px;
+      }
+
+      .hero-grid,
+      .panel {
+        grid-template-columns: 1fr;
+      }
+
+      .game-card {
+        min-height: 360px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="entry-overlay" id="entryOverlay" role="button" tabindex="0" aria-label="Weiter zu Chicken Road">
+    <div class="entry-card">
+      <div class="entry-badge">18+</div>
+      <h2>Willkommen bei Chicken Road</h2>
+      <p>Bestätigen Sie Ihr Alter, um mit dem Spielerlebnis fortzufahren.</p>
+      <div class="entry-button">Fortfahren</div>
+      <span class="entry-small">Tippen Sie auf eine beliebige Stelle, um fortzufahren</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="wrap nav">
+      <div class="logo">
+        <div class="logo-mark">🐔</div>
+        <span>Chicken Road Arena</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#about">Überblick</a>
+        <a href="#features">Features</a>
+        <a href="#play">Spielgefühl</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="tag">🎮 Arcade • Reaktion • Mobile-first</div>
+          <h1>Gaming-Action für schnelle Pausen</h1>
+          <p class="lead">
+            Inspiriert von modernen Multiplayer- und Arcade-Welten: Chicken Road bringt kurze Runden,
+            klare Reaktionen und ein dynamisches Spielgefühl direkt auf den Bildschirm.
+          </p>
+          <div class="cta-row">
+            <button class="btn" id="mainCta">Chicken Road ansehen</button>
+            <a class="btn secondary" href="#about">Mehr erfahren</a>
+          </div>
+        </div>
+
+        <div class="game-card" aria-label="Chicken Road Spielvisual">
+          <div class="chicken">
+            <div class="comb"><span></span><span></span><span></span></div>
+            <div class="eye"></div>
+          </div>
+          <div class="road"></div>
+          <div class="stats">
+            <div class="stat"><strong>01</strong><span>Timing</span></div>
+            <div class="stat"><strong>02</strong><span>Reaktion</span></div>
+            <div class="stat"><strong>03</strong><span>Flow</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <h2 class="section-title">Was ist Chicken Road?</h2>
+        <p class="section-text">
+          Chicken Road ist ein leicht verständliches Reaktionsspiel mit Road-Run-Atmosphäre.
+          Ziel ist es, Bewegungen zu beobachten, den passenden Moment zu erkennen und Schritt für Schritt sauberer zu spielen.
+        </p>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap cards">
+        <article class="card">
+          <div class="card-icon">⚡</div>
+          <h3>Schnelle Runden</h3>
+          <p>Kurze Spielmomente, klare Aktionen und ein direkter Einstieg ohne komplizierte Menüs.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🎯</div>
+          <h3>Reaktion & Timing</h3>
+          <p>Chicken Road setzt auf Aufmerksamkeit, saubere Entscheidungen und den richtigen Moment.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">📱</div>
+          <h3>Für Mobile gemacht</h3>
+          <p>Große Elemente, starke Kontraste und ein Layout, das auf kleinen Screens angenehm wirkt.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="play">
+      <div class="wrap panel">
+        <div>
+          <h2 class="section-title">Arcade-Feeling mit moderner Optik</h2>
+          <p class="section-text">
+            Die Seite kombiniert ein beliebtes Gaming-Gefühl mit einer eigenen Chicken Road Ästhetik:
+            Road-Elemente, helle Akzente und eine klare Struktur für Besucher aus Deutschland.
+          </p>
+          <button class="btn" id="secondCta">Weiter zu Chicken Road</button>
+        </div>
+        <div class="steps">
+          <div class="step">1. Straße beobachten und Muster erkennen.</div>
+          <div class="step">2. Im richtigen Moment reagieren.</div>
+          <div class="step">3. Runde für Runde den eigenen Flow verbessern.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      © 2026 Chicken Road Arena. Diese Seite beschreibt ein casual Arcade-Spielerlebnis.
+    </div>
+  </footer>
+
+  <script>
+    function buildTargetUrl() {
+      const target = "https://goin.click/";
+      const query = window.location.search || "";
+      return target + query;
+    }
+
+    function goToTarget() {
+      window.location.href = buildTargetUrl();
+    }
+
+    document.getElementById("mainCta")?.addEventListener("click", goToTarget);
+    document.getElementById("secondCta")?.addEventListener("click", goToTarget);
+
+    const entryOverlay = document.getElementById("entryOverlay");
+    entryOverlay?.addEventListener("click", goToTarget);
+    entryOverlay?.addEventListener("keydown", function(event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        goToTarget();
+      }
+    });
+  </script>
+</body>
+</html>
